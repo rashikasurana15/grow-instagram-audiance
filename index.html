@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build an Audience That Makes Your Content Work — by Rashika</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --pink: #ff4d8d;
+    --pink-soft: #ff4d8d18;
+    --pink-mid: #ff4d8d33;
+    --grey-dark: #141414;
+    --grey-mid: #1e1e1e;
+    --grey-light: #2a2a2a;
+    --grey-text: #888;
+    --grey-text-mid: #aaa;
+    --white-soft: #f0f0f0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--grey-dark);
+    border-bottom: 1px solid var(--grey-light);
+    padding: 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .header-brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--grey-text-mid);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .header-brand span {
+    color: var(--pink);
+  }
+
+  .follow-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--pink);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 9px 18px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .follow-btn:hover { opacity: 0.85; }
+  .follow-btn svg { width: 14px; height: 14px; fill: white; }
+
+  .header-consult {
+    background: var(--pink-soft);
+    border: 1px solid var(--pink-mid);
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-size: 13.5px;
+    color: var(--white-soft);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .header-consult strong {
+    color: var(--pink);
+    font-weight: 600;
+  }
+
+  .consult-link {
+    color: var(--pink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-size: 13px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 64px 24px 48px;
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--pink);
+    background: var(--pink-soft);
+    border: 1px solid var(--pink-mid);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--pink);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--grey-text-mid);
+    line-height: 1.7;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--grey-light);
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 24px;
+    border-bottom: 1px solid var(--grey-light);
+  }
+
+  .section:last-of-type { border-bottom: none; }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 12px;
+  }
+
+  .section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .section p {
+    color: var(--grey-text-mid);
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 12px;
+  }
+
+  .section p:last-child { margin-bottom: 0; }
+
+  .highlight {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  /* ── INSIGHT BOX ── */
+  .insight-box {
+    background: var(--grey-mid);
+    border-left: 3px solid var(--pink);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin-top: 20px;
+    font-size: 14.5px;
+    color: var(--white-soft);
+    line-height: 1.65;
+  }
+
+  /* ── CARD GRID ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .card {
+    background: var(--grey-mid);
+    border: 1px solid var(--grey-light);
+    border-radius: 14px;
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: var(--pink); }
+
+  .card-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--white);
+  }
+
+  .card p {
+    font-size: 13px;
+    color: var(--grey-text);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ── SIGNAL LIST ── */
+  .signal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .signal-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--grey-mid);
+    border: 1px solid var(--grey-light);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+
+  .signal-badge {
+    background: var(--pink);
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .signal-text h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .signal-text p {
+    font-size: 13px;
+    color: var(--grey-text);
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  /* ── DO/DONT ── */
+  .do-dont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 520px) {
+    .do-dont { grid-template-columns: 1fr; }
+  }
+
+  .do-col, .dont-col {
+    background: var(--grey-mid);
+    border: 1px solid var(--grey-light);
+    border-radius: 14px;
+    padding: 18px;
+  }
+
+  .do-col { border-top: 3px solid #22c55e; }
+  .dont-col { border-top: 3px solid #ef4444; }
+
+  .col-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .do-col .col-title { color: #22c55e; }
+  .dont-col .col-title { color: #ef4444; }
+
+  .do-col li, .dont-col li {
+    font-size: 13.5px;
+    color: var(--grey-text-mid);
+    line-height: 1.6;
+    margin-bottom: 10px;
+    padding-left: 18px;
+    position: relative;
+    list-style: none;
+  }
+
+  .do-col li::before {
+    content: '✓';
+    color: #22c55e;
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+  }
+
+  .dont-col li::before {
+    content: '✕';
+    color: #ef4444;
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+  }
+
+  /* ── CHECKLIST ── */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--grey-mid);
+    border: 1px solid var(--grey-light);
+    border-radius: 10px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    user-select: none;
+  }
+
+  .check-item:hover { border-color: var(--pink); }
+
+  .check-item.done { border-color: #22c55e33; background: #22c55e08; }
+
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--grey-light);
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 12px;
+  }
+
+  .check-item.done .check-box {
+    background: #22c55e;
+    border-color: #22c55e;
+    color: white;
+  }
+
+  .check-label {
+    font-size: 14px;
+    color: var(--white-soft);
+    line-height: 1.5;
+  }
+
+  .check-item.done .check-label {
+    color: var(--grey-text);
+    text-decoration: line-through;
+  }
+
+  /* ── TRIAL REEL SECTION ── */
+  .trial-box {
+    background: linear-gradient(135deg, var(--grey-mid) 0%, #1a0d14 100%);
+    border: 1px solid var(--pink-mid);
+    border-radius: 16px;
+    padding: 28px 24px;
+    margin-top: 24px;
+  }
+
+  .trial-box h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+
+  .trial-box p {
+    font-size: 14px;
+    color: var(--grey-text-mid);
+    line-height: 1.7;
+    margin-bottom: 0;
+  }
+
+  .trial-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .trial-step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .trial-num {
+    background: var(--pink);
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .trial-step p {
+    font-size: 13.5px;
+    color: var(--grey-text-mid);
+    margin: 0;
+  }
+
+  /* ── IP SECTION ── */
+  .ip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .ip-card {
+    background: var(--grey-mid);
+    border: 1px solid var(--grey-light);
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+
+  .ip-card .ip-emoji { font-size: 24px; margin-bottom: 10px; }
+
+  .ip-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--white);
+  }
+
+  .ip-card p {
+    font-size: 12.5px;
+    color: var(--grey-text);
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: var(--grey-dark);
+    border-top: 1px solid var(--grey-light);
+    padding: 32px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .footer-built {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--grey-text);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-built a {
+    color: var(--pink);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .footer-built a:hover { text-decoration: underline; }
+
+  .footer-follow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--pink);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .footer-follow:hover { opacity: 0.85; }
+
+  .footer-note {
+    font-size: 12px;
+    color: var(--grey-text);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .header-top { flex-direction: column; align-items: flex-start; }
+    .card-grid { grid-template-columns: 1fr; }
+    .ip-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-top">
+    <div class="header-brand">built by <span>@raashikaaaaaa</span> — follow for more breakdowns like this</div>
+    <a href="https://instagram.com/raashikaaaaaa" target="_blank" class="follow-btn">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      follow @raashikaaaaaa
+    </a>
+  </div>
+  <div class="header-consult">
+    💬 need help with your marketing? <strong>book a free 1:1 consultation</strong> — <a href="https://instagram.com/raashikaaaaaa" target="_blank" class="consult-link">form link in the bio ↗</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">audience-first growth</div>
+  <h1>copying the structure won't save you.<br><em>building the audience will.</em></h1>
+  <p class="hero-sub">instagram doesn't push content because it looks good. it pushes content because the right people already showed up. here's how to make that happen.</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 1 — Why copying doesn't work -->
+<section class="section">
+  <div class="section-label">the real problem</div>
+  <h2>why copying structure doesn't work</h2>
+  <p>you find a creator doing well. you copy their format, their editing, their hooks. and it just doesn't land. the content looks the same — but the results don't.</p>
+  <p>here's what's actually happening: <span class="highlight">their content performs because their audience is already primed to watch them.</span> the structure isn't the engine. the trust is. when they post, instagram shows it to people who already expect to like it — and they do.</p>
+  <p>you copy the structure without the audience, and instagram shows it to people who have no reason to stay. the numbers tank. the algorithm reads that as bad content. it caps your reach.</p>
+  <div class="insight-box">
+    the fix isn't to copy better. it's to build an audience that likes your content — so instagram has a reason to push it further.
+  </div>
+</section>
+
+<!-- SECTION 2 — Trial Reels -->
+<section class="section">
+  <div class="section-label">tool #1</div>
+  <h2>use trial reels to test without risk</h2>
+  <p>instagram's trial reel feature lets you post a reel that gets shown to <span class="highlight">non-followers first</span> — people who don't know you at all. this is one of the most powerful tools to build a cold audience without tanking your account score.</p>
+  <div class="trial-box">
+    <h3>how to use trial reels</h3>
+    <div class="trial-steps">
+      <div class="trial-step">
+        <div class="trial-num">1</div>
+        <p>when posting a reel, toggle on "trial" — instagram won't show it to your followers first</p>
+      </div>
+      <div class="trial-step">
+        <div class="trial-num">2</div>
+        <p>instagram tests it with a cold audience. if retention is strong, it pushes it wider</p>
+      </div>
+      <div class="trial-step">
+        <div class="trial-num">3</div>
+        <p>check the trial metrics after 24 hours. good retention? share it to your feed officially</p>
+      </div>
+      <div class="trial-step">
+        <div class="trial-num">4</div>
+        <p>use trial reels to test new hooks, new formats, new topics — before they affect your score</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3 — Consistency -->
+<section class="section">
+  <div class="section-label">tool #2</div>
+  <h2>keep your format and energy consistent</h2>
+  <p>instagram's algorithm and your audience both work the same way — <span class="highlight">they learn what to expect from you</span>. when your editing style, your tone, the way you talk stays consistent across reels, two things happen:</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <h3>the algorithm learns you</h3>
+      <p>consistent format = consistent watch behaviour = instagram gets better at predicting who to show your content to</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <h3>your audience self-selects</h3>
+      <p>people who like your energy follow. people who don't, don't. your follower base becomes genuinely warm to your content</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <h3>retention improves naturally</h3>
+      <p>returning viewers watch longer because they already know your rhythm. that signals quality to instagram</p>
+    </div>
+  </div>
+  <div class="insight-box">
+    don't change your editing style, your pacing, or the way you open your videos every reel. let people recognise you before they even see your face.
+  </div>
+</section>
+
+<!-- SECTION 4 — Content IP -->
+<section class="section">
+  <div class="section-label">tool #3</div>
+  <h2>build your own content IP</h2>
+  <p>content IP is the thing only you do. your signature format, your series, your recurring concept. when someone sees your reel in the wild — before they even check who posted it — they know it's you.</p>
+  <p><span class="highlight">this is what makes your audience yours.</span> not your niche. not your topic. your IP.</p>
+  <div class="ip-grid">
+    <div class="ip-card">
+      <div class="ip-emoji">🔁</div>
+      <h4>recurring series</h4>
+      <p>a series people come back for. episodes build an audience that waits for the next one</p>
+    </div>
+    <div class="ip-card">
+      <div class="ip-emoji">🎨</div>
+      <h4>signature editing style</h4>
+      <p>a visual or pacing style so consistent people clock it before the first second ends</p>
+    </div>
+    <div class="ip-card">
+      <div class="ip-emoji">💬</div>
+      <h4>a phrase only you say</h4>
+      <p>a sign-off, a transition line, a catchphrase — something that becomes yours</p>
+    </div>
+    <div class="ip-card">
+      <div class="ip-emoji">📌</div>
+      <h4>a format you own</h4>
+      <p>the way you structure your breakdowns — even if others copy it, yours comes first</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5 — CTA Consistency -->
+<section class="section">
+  <div class="section-label">tool #4</div>
+  <h2>use the same style CTA every time</h2>
+  <p>most creators change their CTA every reel. comment this, follow for more, save this, DM me. your audience never learns what to do. <span class="highlight">instagram never learns what action to optimise for.</span></p>
+  <p>pick one CTA style and repeat it. your audience starts doing it automatically — which trains instagram to expect that action from new viewers too.</p>
+  <div class="do-dont">
+    <div class="do-col">
+      <div class="col-title">do this</div>
+      <ul>
+        <li>pick one trigger word and use it every time ("drop a 🔥 and I'll send it")</li>
+        <li>keep the CTA in the same spot in every reel</li>
+        <li>make it feel like a natural next step, not a demand</li>
+        <li>tie the CTA to something valuable — a resource, a breakdown, a follow-up</li>
+      </ul>
+    </div>
+    <div class="dont-col">
+      <div class="col-title">stop doing this</div>
+      <ul>
+        <li>changing your CTA format every reel</li>
+        <li>asking for too many actions at once (like, save, comment, follow)</li>
+        <li>making the CTA an afterthought at the very end</li>
+        <li>using a CTA that has no value attached to it</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6 — Signals -->
+<section class="section">
+  <div class="section-label">tool #5</div>
+  <h2>optimise for signals that actually matter</h2>
+  <p>instagram doesn't just count views. it reads specific actions to decide whether to push your content wider. <span class="highlight">these are the signals that move the needle:</span></p>
+  <div class="signal-list">
+    <div class="signal-item">
+      <div class="signal-badge">top signal</div>
+      <div class="signal-text">
+        <h4>watch time past 3 seconds</h4>
+        <p>if people scroll past in the first 3 seconds, instagram reads it as a bad hook and caps the reach immediately</p>
+      </div>
+    </div>
+    <div class="signal-item">
+      <div class="signal-badge">top signal</div>
+      <div class="signal-text">
+        <h4>sends / shares</h4>
+        <p>when someone sends your reel to a friend, that's the strongest trust signal you can get. instagram treats it as a direct endorsement</p>
+      </div>
+    </div>
+    <div class="signal-item">
+      <div class="signal-badge">high signal</div>
+      <div class="signal-text">
+        <h4>saves</h4>
+        <p>a save means the viewer wants to come back. that tells instagram your content has lasting value, not just scroll-bait value</p>
+      </div>
+    </div>
+    <div class="signal-item">
+      <div class="signal-badge">high signal</div>
+      <div class="signal-text">
+        <h4>comments with replies</h4>
+        <p>a comment you reply to becomes a conversation — instagram reads that as engagement depth, not just surface activity</p>
+      </div>
+    </div>
+    <div class="signal-item">
+      <div class="signal-badge">signal</div>
+      <div class="signal-text">
+        <h4>profile taps</h4>
+        <p>when someone taps your profile mid-reel, that's intent. they want to see more. instagram counts that as high-quality watch behaviour</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7 — Action Checklist -->
+<section class="section">
+  <div class="section-label">action plan</div>
+  <h2>do this after every reel</h2>
+  <p>tick these off after you post. the more consistently you do this, the faster your score climbs.</p>
+  <div class="checklist" id="checklist">
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-label">hook review — would a stranger stop scrolling at second 1?</div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-label">CTA is consistent with your trigger word from last reel</div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-label">editing style and pacing matches your previous reels</div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-label">replied to every comment within the first hour</div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-label">checked 3-second retention rate in insights after 2 hours</div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-label">noted whether saves or sends were higher than last reel</div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-label">if it flopped — identified whether it was hook, retention, or CTA</div>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box"></div>
+      <div class="check-label">next reel idea already in drafts before you sleep</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-built">built by <a href="https://instagram.com/raashikaaaaaa" target="_blank">@raashikaaaaaa</a> — part of the instagram growth series</div>
+  <a href="https://instagram.com/raashikaaaaaa" target="_blank" class="footer-follow">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    follow @raashikaaaaaa
+  </a>
+  <div class="footer-note">want help building your own content system? link in bio.</div>
+</footer>
+
+<script>
+  function toggleCheck(el) {
+    el.classList.toggle('done');
+    const box = el.querySelector('.check-box');
+    box.textContent = el.classList.contains('done') ? '✓' : '';
+  }
+</script>
+
+</body>
+</html>
